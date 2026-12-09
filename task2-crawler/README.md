@@ -7,6 +7,8 @@ Demo site: the CERN "World Wide Web" project pages (http://info.cern.ch/hypertex
 
 - `03_crawler.py`: standalone crawler. Builds the index. Does not need Flask.
 - `app.py`: Flask frontend. Only reads the index, never crawls.
+- `streamlit_app.py`: Streamlit frontend (for deployment, see below).
+- `helpers.py`: URL check and search function used by both frontends.
 - `templates/`, `static/style.css`: the HTML pages and the design.
 - `requirements.txt`: flask, whoosh, beautifulsoup4, requests.
 - `01_getpage.py`: first experiment (download one page).
@@ -50,6 +52,23 @@ The crawler and the app are two separate programs. Run the crawler first, then (
   process (max 50 pages) into a temp folder and swaps it in when it is finished, so searching still works
   meanwhile. This replaces the old index. Only http/https URLs are accepted and addresses that point to
   private/local networks are refused.
+
+## Streamlit version
+
+`streamlit_app.py` is the same search engine with a Streamlit frontend (the Flask app still works too).
+It uses the same index and starts the same separate crawler process when someone crawls a URL.
+
+Run locally: `streamlit run streamlit_app.py`
+
+Deploy on Streamlit Community Cloud:
+1. Push the repo to GitHub.
+2. On share.streamlit.io choose "New app", select the repo and branch `main`.
+3. Main file path: `task2-crawler/streamlit_app.py`. Streamlit installs `task2-crawler/requirements.txt`.
+4. Deploy. The server starts without an index (`indexdir` is not in git), so the first visitor clicks
+   "Crawl the CERN demo site" or enters their own URL in the sidebar.
+
+Notes: the server disk is temporary, so the index is lost when the app restarts or sleeps. The index is
+shared by all visitors, so crawling a new site replaces it for everyone.
 
 ## Known problems
 

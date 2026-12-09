@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>{{ q }} - Mini Search</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <form action="/search" method="get" class="top">
+    <a href="/" class="logo">Mini Search</a>
+    <input name="q" value="{{ q }}">
+    <button>Search</button>
+  </form>
+
+  {% if q %}
+    <p class="count">{{ total }} result(s) for "{{ q }}"</p>
+  {% endif %}
+
+  {% for h in hits %}
+    <div class="hit">
+      <a href="{{ h.url }}">{{ h.title }}</a>
+      <div class="url">{{ h.url }}</div>
+      <p>{{ h.teaser|safe }}</p>
+    </div>
+  {% endfor %}
+
+  {% if q and not hits %}
+    <p>Nothing found. {% if status.state == 'running' %}The index is being rebuilt right now.{% else %}Try other words.{% endif %}</p>
+  {% endif %}
+</body>
+</html>

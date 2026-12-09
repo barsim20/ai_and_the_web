@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head>
+  {% if status.state == 'running' %}<meta http-equiv="refresh" content="3">{% endif %}
+  <meta charset="utf-8">
+  <title>Mini Search</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="home">
+  <h1>Mini Search</h1>
+  <form action="/search" method="get">
+    <input name="q" placeholder="search the site..." autofocus>
+    <button>Search</button>
+  </form>
+
+  <h3>Search your own site</h3>
+  <form action="/crawl" method="post">
+    <input name="url" placeholder="https://example.com/" {% if status.state == 'running' %}disabled{% endif %}>
+    <button {% if status.state == 'running' %}disabled{% endif %}>Crawl it</button>
+  </form>
+  {% if status.msg %}<p class="status {{ status.state }}">{{ status.msg }}</p>{% endif %}
+</body>
+</html>
